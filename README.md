@@ -14,14 +14,14 @@ Simulation only — no real money is traded.
 BTC trends in multi-hour legs, so the bot rides the trend and buys the pullbacks
 inside it:
 
-- **Trend leg:** when the fast EMA (12 bars) crosses above the slow EMA (48 bars),
+- **Trend leg:** when the fast EMA (24 bars) crosses above the slow EMA (144 bars),
   buy with the full cash balance.
 - **Dip leg:** while the fast EMA is above the slow EMA, buy when the price has
-  pulled back at least 80 bps below its 30-bar high.
-- **Take profit:** bank half the position at +250 bps.
-- **Exits:** trailing stop 120 bps below the peak since entry, hard stop 150 bps
+  pulled back at least 100 bps below its 30-bar high.
+- **Take profit:** bank half the position at +400 bps.
+- **Exits:** trailing stop 200 bps below the peak since entry, hard stop 250 bps
   below the entry price, or when the fast EMA crosses back below the slow EMA.
-- **Discipline:** 10-bar cooldown after every sell, and everything is flattened
+- **Discipline:** 20-bar cooldown after every sell, and everything is flattened
   in the last 10 bars of the window so the final mark cannot give the gains back.
 
 Risk limits: long only, no leverage, at most one open position, at most one

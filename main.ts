@@ -3,7 +3,7 @@
 // Reads NDJSON on stdin: one `hello`, then one `batch` per minute bar, then `done`.
 // Answers every batch with exactly one `reply` echoing its seq, carrying buy/sell orders.
 //
-// Idea: BTC trends in multi-hour legs. Ride the trend (EMA 12 over EMA 48), buy the
+// Idea: BTC trends in multi-hour legs. Ride the trend (EMA 24 over EMA 144), buy the
 // pullbacks inside an uptrend, and cut every leg with a trailing stop so a reversal
 // never gives the gains back. Flat in a downtrend: cash earns nothing but loses nothing.
 //
@@ -15,13 +15,13 @@
 import * as readline from "node:readline";
 
 // ---- Tunables (tuned on the frozen dev window with the kit's grade-local) ----
-const EMA_FAST = 12; // fast EMA span, in bars
-const EMA_SLOW = 48; // slow EMA span, in bars
-const DIP_BPS = 80; // pullback below the 30-bar high that triggers a dip buy
-const TRAIL_BPS = 120; // trailing stop below the peak since entry
-const HARD_STOP_BPS = 150; // hard stop below the entry price
-const TAKE_PROFIT_BPS = 250; // bank half the position at this gain
-const COOLDOWN_BARS = 10; // bars to wait after a sell before re-entering
+const EMA_FAST = 24; // fast EMA span, in bars
+const EMA_SLOW = 144; // slow EMA span, in bars
+const DIP_BPS = 100; // pullback below the 30-bar high that triggers a dip buy
+const TRAIL_BPS = 200; // trailing stop below the peak since entry
+const HARD_STOP_BPS = 250; // hard stop below the entry price
+const TAKE_PROFIT_BPS = 400; // bank half the position at this gain
+const COOLDOWN_BARS = 20; // bars to wait after a sell before re-entering
 const FLATTEN_BAR = 1430; // sell everything from this bar index on (window is 1440)
 const MAX_SLIPPAGE_BPS = 150; // cap vs latest close; fills move ~15 bps, so this is slack
 const SYMBOL = "CBBTC";
